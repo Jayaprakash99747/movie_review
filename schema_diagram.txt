@@ -1,0 +1,68 @@
+Entity-Relationship Diagram for Movie Review System
+
++-------------+          +-------------+          +-------------+
+|    User     |          |    Movie    |          |   Review    |
++-------------+          +-------------+          +-------------+
+| id (PK)     |<--1:N---| id (PK)     |<--1:N---| id (PK)     |
+| username    |          | title       |          | movie_id(FK)|
+| hashed_pwd  |          | year        |          | user_id(FK) |
+| created_at  |          | genre       |          | rating      |
++-------------+          +-------------+          | comment     |
+                                                   | created_at  |
+                                                   +-------------+
+
+- PK: Primary Key
+- FK: Foreign Key
+- Relationships:
+  - User 1:N Review (one user posts many reviews)
+  - Movie 1:N Review (one movie has many reviews)
+
+-----------------------------------------
+Database Schema
+
+Tables:
+
+# User
+
+id (PK)
+
+email (unique)
+
+name
+
+hashed_password
+
+# Movie
+
+id (PK)
+
+title
+
+description
+
+genre
+
+release_year
+
+owner_id (FK → User.id)
+
+# Review
+
+id (PK)
+
+rating (1–5)
+
+comment
+
+user_id (FK → User.id)
+
+movie_id (FK → Movie.id)
+
+# Relationships:
+
+1 User → Many Movies
+
+1 Movie → Many Reviews
+
+1 User → 1 Review per Movie
+
